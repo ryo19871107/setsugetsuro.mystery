@@ -94,8 +94,6 @@ footer button{flex:1;min-width:0;font-size:clamp(14px,1em,17px)}
 @media (max-height:700px){#choices{gap:6px}#choices button{padding:8px 12px}}
 @media (max-height:600px){#choices button{font-size:min(1em,16px)}#game.choosing #msg{font-size:min(1em,17px)}#game.choosing #textbox{padding-top:12px}}
 #choices button:disabled{border-color:var(--line);color:var(--dim)}
-#chapcard{position:absolute;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;text-align:center;background:#000;font-size:1.4rem;letter-spacing:.2em;cursor:pointer;animation:cc .5s forwards;white-space:pre-line}
-@keyframes cc{0%{opacity:0}100%{opacity:1}}
 
 /* puzzle & parts */
 #pz-prompt{white-space:pre-wrap;margin:.2em 0 .8em}
@@ -103,7 +101,6 @@ footer button{flex:1;min-width:0;font-size:clamp(14px,1em,17px)}
 #pz-fb.ng{color:var(--ng)}#pz-fb.good{color:var(--ok)}
 #pz-quit{display:block;width:100%;margin:14px 0 4px;background:transparent;border:1px dashed var(--line);color:inherit;opacity:.9}
 #pz-hints{color:var(--accent);font-size:.92em}
-#pz-hints p{margin:.3em 0;padding:6px 10px;border-left:3px solid var(--accent);background:#241d15}
 #pz-timer{flex:1;position:relative;height:22px;background:#111;border:1px solid var(--line);border-radius:11px;overflow:hidden}
 #pz-timer i{position:absolute;left:0;top:0;bottom:0;background:#8a3a2a;width:100%}
 #pz-timer span{position:relative;display:block;text-align:center;font-size:.8rem;line-height:20px}
@@ -149,8 +146,6 @@ input.txt{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:48
 .gal>div>div:not(.mark){font-size:clamp(12px,3.6vw,16px)}
 .gal .on{border-color:var(--accent)}
 #toasts{position:absolute;top:calc(62px + env(safe-area-inset-top));left:10px;right:10px;z-index:90;pointer-events:none;display:flex;flex-direction:column;gap:6px;align-items:center}
-.toast{background:rgba(122,90,30,.96);border:1px solid var(--accent);border-radius:10px;padding:8px 14px;font-size:.9rem;animation:tt 2.4s forwards}
-@keyframes tt{0%{opacity:0;transform:translateY(8px)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
 
 /* memo */
 #nb-body{overflow-x:hidden}
@@ -188,8 +183,6 @@ input.txt{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:48
 .mp-lab.up{transform:translate(-50%,-100%)}
 .ecard>div{min-width:0;overflow-wrap:anywhere}
 .mp-edit{margin-top:10px}
-#confirm{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
-#confirm .dlg{width:100%;background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:16px}
 #cf-msg{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
 #st-memo-clear{width:100%}
 
@@ -244,7 +237,6 @@ input.txt{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:48
 #choices.tiny{gap:3px}#choices.tiny button{min-height:38px}
 
 .cu-world{position:absolute;inset:0;transform-origin:50% 50%}
-.cu-hint{position:absolute;right:6px;bottom:6px;z-index:3;font-size:13px;line-height:1;padding:6px 10px;border-radius:12px;background:rgba(10,8,6,.82);border:1px solid #f0c868;color:#f6e3b0;pointer-events:none}.cu-hint.hidden{display:none}
 /* r4fix：根拠を選ぶ画面の絞り込み */
 .evall .fbar{display:flex;flex-direction:column;gap:2px;margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line)}
 .evall .frow{margin:2px 0;align-items:center}
@@ -261,3 +253,40 @@ input.txt{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:48
 .pzroles{margin:8px 0;padding:6px 10px;border-left:3px solid var(--line)}
 .pzroles p{margin:4px 0;font-size:.88rem;white-space:break-spaces}   /* r5fix U10：行末の全角空白（№の後ろ）がぶら下がって枠の外へ出ないよう、空白も折り返す */
 .pzroles b{font-weight:600}
+
+/* r5fix U12d：ゲーム中の小窓（#confirm・.toast・#chapcard・.cu-hint・#pz-hints p）。タイトル案A と同じ空気。
+   暗い和紙の地（グラデーションと細かい繊維の筋だけ）・細い二重の罫（border と内側の outline）・明朝・印の朱を一点・出入りは静かなフェード。
+   茶色の塗り・丸い角はやめる（角は 2px）。押せる所 44px 以上・字の大きさは前と同じ以上。 */
+:root{--washi:radial-gradient(120% 90% at 22% 0%,rgba(255,248,230,.06),rgba(255,248,230,0) 60%),repeating-linear-gradient(101deg,rgba(255,250,235,.022) 0 1px,rgba(0,0,0,0) 1px 6px),repeating-linear-gradient(11deg,rgba(0,0,0,.10) 0 1px,rgba(0,0,0,0) 1px 4px),repeating-linear-gradient(64deg,rgba(255,250,235,.015) 0 1px,rgba(0,0,0,0) 1px 9px),linear-gradient(180deg,#22201d 0%,#191816 55%,#141312 100%);
+  --rule:rgba(233,227,214,.46);--rule2:rgba(233,227,214,.22);--shu:#9e2b25;--paper-ink:#ece6d8}
+.washi,#confirm .dlg,.toast,#chapcard .cc-in,.cc-ghost .cc-in,.cu-hint,#pz-hints p{background:var(--washi);color:var(--paper-ink);border:1px solid var(--rule);border-radius:2px;outline:1px solid var(--rule2);outline-offset:-5px;box-shadow:0 10px 30px rgba(0,0,0,.55);
+  font-family:"YmzSerif","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP",serif}
+@keyframes pop-in{from{opacity:0}to{opacity:1}}
+@keyframes pop-out{from{opacity:1}to{opacity:0}}
+.pop-ghost{pointer-events:none!important;animation:pop-out .25s ease forwards!important}
+/* 確かめの窓 */
+#confirm,.cf-ghost{position:absolute;inset:0;z-index:95;background:rgba(5,6,10,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#confirm{animation:pop-in .25s ease}
+#confirm .dlg,.cf-ghost .dlg{position:relative;width:100%;padding:22px 20px 16px;letter-spacing:.04em}
+#confirm .dlg::after,.cf-ghost .dlg::after{content:"";position:absolute;top:11px;right:11px;width:9px;height:9px;background:var(--shu);box-shadow:0 0 0 1px rgba(158,43,37,.35)}
+#cf-msg{line-height:1.8;padding-right:12px}
+#confirm .inote-row{margin:14px 0 0}
+#confirm .inote-row button,.cf-ghost .inote-row button{background:rgba(255,250,235,.03);border:1px solid var(--rule2);border-radius:2px;color:var(--paper-ink);min-height:48px;letter-spacing:.12em}
+#confirm .inote-row button.primary,.cf-ghost .inote-row button.primary{background:rgba(233,227,214,.10);border-color:var(--rule);color:#fff}
+/* お知らせ */
+.toast{position:relative;padding:9px 16px 9px 14px;font-size:.9rem;line-height:1.6;letter-spacing:.05em;outline-offset:-4px;box-shadow:0 6px 18px rgba(0,0,0,.5);animation:toast-fade 2.5s ease forwards}
+.toast::before{content:"";display:inline-block;width:7px;height:7px;margin:0 .6em .12em 0;vertical-align:middle;background:var(--shu)}
+@keyframes toast-fade{0%{opacity:0}10%{opacity:1}90%{opacity:1}100%{opacity:0}}
+/* 章の札：画面いっぱいの暗がりの真ん中に、和紙の札 */
+#chapcard,.cc-ghost{position:absolute;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 46%,#121216 0%,#07070a 70%,#000 100%) #000;cursor:pointer;white-space:pre-line}
+#chapcard{animation:pop-in .3s ease}
+#chapcard .cc-in,.cc-ghost .cc-in{position:relative;max-width:100%;padding:34px 30px 40px;font-size:1.4rem;letter-spacing:.2em;line-height:1.8;overflow-wrap:anywhere;outline-offset:-6px}
+#chapcard .cc-in::after,.cc-ghost .cc-in::after{content:"";position:absolute;left:50%;bottom:15px;width:9px;height:9px;margin-left:-4.5px;background:var(--shu)}
+/* 写真の「つづき ▶」 */
+.cu-hint{position:absolute;right:6px;bottom:6px;z-index:3;font-size:13px;line-height:1;padding:8px 12px 8px 10px;outline-offset:-4px;color:#f3efe6;pointer-events:none;animation:pop-in .25s ease}
+.cu-hint::before{content:"";display:inline-block;width:5px;height:5px;margin:0 .5em .15em 0;vertical-align:middle;background:var(--shu)}
+.cu-hint.hidden{display:none}
+/* ヒントの札 */
+#pz-hints p{position:relative;margin:.5em 0;padding:9px 14px 9px 24px;color:var(--paper-ink);outline-offset:-4px;box-shadow:none;animation:pop-in .25s ease}
+#pz-hints p::before{content:"";position:absolute;left:10px;top:1.05em;width:6px;height:6px;background:var(--shu)}

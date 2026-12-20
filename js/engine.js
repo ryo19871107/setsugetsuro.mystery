@@ -315,10 +315,10 @@ function enterScene(ci, si, silent) {
 }
 var cardHold = false, cardTimer = null;
 function chapterCard(t) {
-  var e = $('#chapcard'); e.textContent = t; e.classList.remove('hidden'); e.style.animation = 'none'; void e.offsetWidth; e.style.animation = '';
+  var e = $('#chapcard'); e.textContent = ''; e.appendChild(el('div', 'cc-in', t)); e.classList.remove('hidden'); e.style.animation = 'none'; void e.offsetWidth; e.style.animation = '';
   cardHold = true; hideLine();
   function done() {
-    if (!cardHold) return; cardHold = false; clearTimeout(cardTimer); e.classList.add('hidden'); e.onclick = null; run();
+    if (!cardHold) return; cardHold = false; clearTimeout(cardTimer); popGhost(e, 'cc-ghost'); e.classList.add('hidden'); e.onclick = null; run();
   }
   e.onclick = done; cardTimer = setTimeout(done, 2500);
 }
@@ -741,10 +741,20 @@ function memoCount() {
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function clip(s, n) { return Array.from(String(s == null ? '' : s)).slice(0, n).join(''); }
 function isEnter(e) { return e.key === 'Enter' && !e.isComposing && e.keyCode !== 229; } /* IME変換中のEnterは確定扱いにしない */
+/* r5fix U12d：小窓が消える時の静かなフェード。元の窓は（状態の読みを変えないよう）すぐ .hidden にし、
+   見た目だけの写し（id なし・押せない・読み上げない）を 0.25 秒で消してから外す */
+function popGhost(node, cls) {
+  if (!node || node.classList.contains('hidden') || !node.parentNode) return;
+  var g = node.cloneNode(true); g.removeAttribute('id'); g.className = cls + ' pop-ghost';
+  Array.prototype.forEach.call(g.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+  g.setAttribute('aria-hidden', 'true'); g.setAttribute('inert', '');
+  node.parentNode.insertBefore(g, node.nextSibling);
+  setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 280);
+}
 function confirmBox(msg, okLabel, cb, cancelCb) {
   var c = $('#confirm'); $('#cf-msg').textContent = msg; $('#cf-ok').textContent = okLabel || '消す';
   c.classList.remove('hidden');
-  function close() { c.classList.add('hidden'); $('#cf-ok').onclick = null; $('#cf-no').onclick = null; }
+  function close() { popGhost(c, 'cf-ghost'); c.classList.add('hidden'); $('#cf-ok').onclick = null; $('#cf-no').onclick = null; }
   $('#cf-ok').onclick = function () { close(); cb(); };
   $('#cf-no').onclick = function () { close(); if (cancelCb) cancelCb(); };
 }
