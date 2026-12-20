@@ -1,5 +1,5 @@
 (function () {
-  function fail(m) { var b = document.getElementById('t-sub'); if (b) b.textContent = m; console.error(m); }
+  function fail(m) { var b = document.getElementById('t-sub'); if (b) { b.textContent = m; b.classList.add('err'); } console.error(m); }
   // 同梱の字（YmzSerif 400/700）の読み込みを待ってから画面を出す。途中で字幅が変わらないように。
   function fontsReady() {
     var done = function () { document.documentElement.classList.remove('fontwait'); };

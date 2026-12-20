@@ -25,12 +25,37 @@ footer button{flex:1;min-width:0;font-size:clamp(14px,1em,17px)}
 .scroll{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
 .scroll.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
 
-/* title */
-#title{background:radial-gradient(ellipse at 50% 30%,#2d2218,#0d0a08);display:flex;align-items:center;justify-content:center;overflow-y:auto}
-.title-inner{width:100%;padding:24px 20px;text-align:center}
-.title-inner h1{font-size:clamp(26px,9.5vw,34px);letter-spacing:.14em;margin:.2em 0;white-space:nowrap}
+/* title（r5fix U12c：案A。op02 を全面に、題は縦書きで右上、ボタンは文字だけで左下、右下に龍の飾り、静かに降る雪） */
+#title{background:#000 url(../img/opening/op02.jpg) center/cover no-repeat;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
+#title::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.55) 0%,rgba(5,6,10,.05) 35%,rgba(5,6,10,.35) 62%,rgba(5,6,10,.92) 100%);pointer-events:none}
+#t-snow{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);pointer-events:none;overflow:hidden;opacity:.8}
+#t-snow::before,#t-snow::after{content:"";position:absolute;top:0;bottom:0;left:-24px;right:-24px;will-change:transform;
+  background-image:radial-gradient(circle at 20px 30px,rgba(255,255,255,.85) 0 1.4px,transparent 2px),radial-gradient(circle at 95px 110px,rgba(255,255,255,.7) 0 1.1px,transparent 1.7px),radial-gradient(circle at 140px 60px,rgba(255,255,255,.6) 0 1px,transparent 1.5px);
+  background-size:160px 160px;animation:tsnow 16s linear infinite}
+#t-snow::after{background-image:radial-gradient(circle at 60px 20px,rgba(255,255,255,.9) 0 1.8px,transparent 2.4px),radial-gradient(circle at 170px 150px,rgba(255,255,255,.75) 0 1.5px,transparent 2.1px),radial-gradient(circle at 110px 200px,rgba(255,255,255,.6) 0 1.2px,transparent 1.8px);background-size:230px 230px;top:-70px;animation-name:tsnow2;animation-duration:11s;opacity:.6}
+@keyframes tsnow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-20px,160px,0)}}
+@keyframes tsnow2{from{transform:translate3d(0,0,0)}to{transform:translate3d(16px,230px,0)}}
+@media (prefers-reduced-motion:reduce){#t-snow::before,#t-snow::after{animation:none}}
+.title-inner{position:relative;flex:1 0 auto;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 28px calc(20px + env(safe-area-inset-bottom)) 28px;text-align:left}
+/* 題は右上。縦の長さは画面の高さに合わせて縮め、右下の龍（高さ 約130px）に届かない */
+.title-inner h1{position:absolute;top:48px;right:30px;writing-mode:vertical-rl;font-size:clamp(28px,calc((100dvh - 240px) / 8),52px);letter-spacing:.32em;line-height:1.6;margin:0;color:#f3efe6;text-shadow:0 2px 18px rgba(0,0,0,.8);font-weight:700;white-space:nowrap}
+#t-sub{display:none}
+#t-sub.err{display:block;position:relative;color:#f3c9a0}
+#title .earphone{position:absolute;top:18px;left:24px;margin:0;padding:0;font-size:12px;opacity:.75;border:none;background:none;color:var(--ink)}
+/* 左下の文字だけのボタン。右の龍（幅 118px）と題の列に掛からないよう、幅を右から空ける */
+#title .menu{position:relative;display:flex;flex-direction:column;gap:2px;align-items:flex-start;max-width:calc(100% - 104px)}
+#title .menu button{background:none;border:none;color:#e9e3d6;font-size:min(calc(var(--fs) * 1.06), 22px);letter-spacing:.12em;padding:8px 2px;text-align:left;box-shadow:none;width:auto;max-width:100%;text-shadow:0 1px 8px rgba(0,0,0,.9);overflow-wrap:anywhere}
+#title .menu button.primary{font-size:min(calc(var(--fs) * 1.2), 23px);letter-spacing:.1em;color:#fff}
+#title .menu button.primary::before{content:"―　"}
+#title .row2{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+#title .row2 button{flex:none;font-size:calc(var(--fs) * .78);opacity:.75;padding:8px 2px;min-width:44px}
+#t-photo{position:relative;text-align:left;opacity:.6;font-size:12px;max-width:calc(100% - 112px);margin:6px 0 0}
+#t-ryo{position:absolute;right:10px;bottom:0;width:118px;height:auto;opacity:.95;filter:drop-shadow(0 0 10px rgba(0,0,0,.7)) brightness(.88);pointer-events:none;user-select:none;-webkit-user-select:none}
+/* しおりの名（章名 / 場面名）は長いので、ひと回り小さく */
+#title .menu #b-bm{font-size:min(calc(var(--fs) * .86), 18px);letter-spacing:.06em}
+/* 狭い・低い画面：龍を小さく、題の前の線を短く */
+@media (max-width:340px),(max-height:560px){#t-ryo{width:96px}#title .menu,#t-photo{max-width:calc(100% - 86px)}#title .menu button.primary::before{content:"―"}}
 .sub{color:var(--dim);font-size:.9rem;margin:.3em 0}
-.earphone{display:inline-block;margin:10px 0 18px;padding:4px 14px;border:1px solid var(--accent);border-radius:20px;color:var(--accent)}
 .menu{display:flex;flex-direction:column;gap:10px}
 .menu button{width:100%}
 .row2{display:flex;gap:10px}.row2 button{flex:1;min-width:0;padding:8px 4px}
