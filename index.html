@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/ymz-serif-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ymz-serif-700.woff2" crossorigin>
+<script>document.documentElement.className+=' fontwait'</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/opening.css">
+<title>雪月楼の殺人</title>
+<meta name="claude:search" content="雪に閉ざされた山の温泉旅館を舞台にした、スマホで遊ぶ推理アドベンチャーの試作版。文章を読み、現場を調べ、手帳の証拠を根拠に謎を解く。和風の暗い色調と立ち絵、手帳・見取り図・メモ付き。本格ミステリー、ノベルゲーム、謎解き。">
+</head>
+<body>
+<div id="app">
+  <section id="title" class="screen">
+    <div class="title-inner">
+      <h1 id="t-title">タイトル</h1>
+      <p id="t-sub" class="sub"></p>
+      <p class="earphone">🎧 イヤホン推奨</p>
+      <div class="menu">
+        <button id="b-new" class="primary">はじめから</button>
+        <button id="b-continue">つづきから</button>
+        <button id="b-bm">しおりから再開</button>
+        <button id="b-gallery">図鑑</button>
+        <button id="b-settings">設定</button>
+        <div class="row2"><button id="b-font-t">文字サイズ</button><button id="b-mute-t">音: ON</button></div>
+      </div>
+      <p id="t-photo" class="sub"></p>
+    </div>
+  </section>
+
+  <section id="game" class="screen hidden">
+    <div id="bg" class="bg"></div><div id="bg2" class="bg"></div>
+    <div id="portrait"><img alt=""></div>
+    <div id="dark"></div>
+    <div id="stage-tap"></div>
+    <div id="topbar">
+      <button id="b-note">手帳</button>
+      <button id="b-skip" aria-pressed="false">スキップ</button>
+      <button id="b-font">文字</button>
+      <button id="b-mute">音</button>
+      <button id="b-home">≡</button>
+    </div>
+    <div id="choices"></div>
+    <div id="textbox" class="hidden"><div id="name" class="hidden"></div><div id="msg"></div><div id="next" class="hidden">▼</div></div>
+    <div id="chapcard" class="hidden"></div>
+  </section>
+
+  <section id="puzzle" class="overlay hidden">
+    <header><h2 id="pz-title">謎</h2><div id="pz-timer" class="hidden"><i></i><span></span></div><button id="pz-note">手帳</button></header>
+    <div class="scroll">
+      <p id="pz-prompt"></p>
+      <div id="pz-body"></div>
+      <div id="pz-hints"></div>
+      <p id="pz-fb" aria-live="polite"></p>
+      <button id="pz-quit" class="hidden">解かずに先へ進む（任意）</button>
+    </div>
+    <footer><button id="pz-hint">ヒント</button><button id="pz-submit" class="primary">決定</button></footer>
+  </section>
+
+  <section id="place" class="overlay hidden">
+    <header><h2 id="pl-title">夜の配置</h2><button id="pl-note">手帳</button></header>
+    <div class="scroll" id="pl-body"></div>
+    <footer><button id="pl-ok" class="primary" disabled>この配置で夜に入る</button></footer>
+  </section>
+  <section id="notebook" class="overlay hidden">
+    <header><h2>手帳</h2><button id="nb-close">閉じる</button></header>
+    <nav id="nb-tabs">
+      <button data-t="people">人物</button><button data-t="evidence">証拠</button><button data-t="time">時系列</button><button data-t="map" class="hidden">見取り図</button><button data-t="memo">メモ</button><button data-t="solved">解いた謎</button><button data-t="unknown">いま分かっていないこと</button>
+    </nav>
+    <div class="scroll" id="nb-body"></div>
+  </section>
+
+  <section id="closeup" class="overlay cu hidden" aria-label="寄りの写真">
+    <header><h2 class="cu-cap"></h2><button class="cu-close primary" id="cu-close">閉じる</button></header>
+    <div class="cu-stage" id="cu-stage"></div>
+  </section>
+  <section id="evview" class="overlay cu hidden" aria-label="手帳の写真">
+    <header><h2 class="cu-cap"></h2><button class="cu-close primary" id="ev-close">閉じる</button></header>
+    <div class="cu-stage" id="ev-stage"></div>
+  </section>
+
+  <section id="gallery" class="overlay hidden">
+    <header><h2>図鑑</h2><button id="gl-close">閉じる</button></header>
+    <div class="scroll" id="gl-body"></div>
+  </section>
+
+  <section id="settings" class="overlay hidden">
+    <header><h2>設定</h2><button id="st-close">閉じる</button></header>
+    <div class="scroll">
+      <div class="sec-t">メモ</div>
+      <p id="st-memo-info" class="sub"></p>
+      <button id="st-memo-clear">メモも消す</button>
+    </div>
+  </section>
+
+  <section id="ending" class="overlay hidden">
+    <div class="scroll center" id="ed-body"></div>
+  </section>
+
+  <div id="confirm" class="hidden" role="dialog" aria-modal="true">
+    <div class="dlg"><p id="cf-msg"></p><div class="inote-row"><button id="cf-no">やめる</button><button id="cf-ok" class="primary">消す</button></div></div>
+  </div>
+  <div id="toasts"></div>
+</div>
+<script src="js/opening.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
