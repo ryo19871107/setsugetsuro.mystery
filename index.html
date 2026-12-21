@@ -33,7 +33,7 @@
   #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;transition:opacity 1s ease}
   #darkveil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s ease;z-index:6}
   #chars{position:absolute;inset:0;z-index:3;pointer-events:none}
-  .sil{position:absolute;bottom:2.5%;width:54%;max-width:280px;transform:translateX(-50%);
+  .sil{position:absolute;bottom:2.5%;width:40%;max-width:210px;transform:translateX(-50%);
        transition:opacity .45s ease,filter .45s ease,transform .45s ease}
   .sil img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;
        border-radius:14px;border:1px solid rgba(243,234,216,.55);
@@ -687,10 +687,10 @@ function setChars(list,speaker){
     var d=document.createElement("div");
     d.className="sil"+(speaker&&c.id!==speaker?" dim":"")+(speaker===c.id?" speaking":"");
     d.style.left=(list.length>=4?row[idx]:(pos[c.pos||"center"]))+"%";
-    if(list.length>=4)d.style.width="22%";
-    else if(list.length===3)d.style.width="30%";
-    else if(list.length===2)d.style.width="40%";
-    else d.style.width="54%";
+    if(list.length>=4)d.style.width="20%";
+    else if(list.length===3)d.style.width="25%";
+    else if(list.length===2)d.style.width="30%";
+    else d.style.width="40%";
     d.innerHTML='<img src="'+faceImg(c)+'" alt="'+esc(PEOPLE[c.id].name)+'" decoding="async">';
     charsEl.appendChild(d);
   });
@@ -923,8 +923,8 @@ function renderSearch(st){
   mode="search";
   var html='<div id="nameplate" class="narr">'+esc(sub(st.prompt))+'</div>'
     +'<p class="panel-sub">'+esc(sub(st.sub))+'</p>'
-    +'<div class="searchbox"><input id="searchInput" type="text" placeholder="言葉を入れる" aria-label="検索する言葉">'
-    +'<button id="searchGo">引く</button></div><div class="chips">';
+    +'<div class="searchbox"><input id="searchInput" type="text" placeholder="浮かんだ言葉" aria-label="浮かんだ言葉">'
+    +'<button id="searchGo">'+esc(st.go||"引く")+'</button></div><div class="chips">';
   (st.chips||[]).forEach(function(c){html+='<button class="chip" data-word="'+esc(c)+'">'+esc(c)+'</button>';});
   html+='</div>'+(st.noBack?"":'<button class="ghostbtn" id="searchBack">'+esc(st.backLabel||"帳場に戻る")+'</button>');
   panel.innerHTML=html;panel.scrollTop=0;
@@ -952,8 +952,8 @@ function renderSearch(st){
 }
 function acrosticStep(){
   return {search:true,noBack:true,prompt:"招待状の四行を解読する",
-    sub:"「やがて雪に閉ざされる宿へ」\n「くれぐれも、お連れ様とご一緒に」\n「わたしどもは、お待ちしております」\n「りょこうの疲れを、癒やしに」\n四行の頭の文字を縦に読んで、読めた言葉を入れてください。",
-    chips:[],
+    sub:"「やがて雪に閉ざされる宿へ」\n「くれぐれも、お連れ様とご一緒に」\n「わたしどもは、お待ちしております」\n「りょこうの疲れを、癒やしに」\nこの四行の言い回しは、どこか無理がある。何かが隠されている。",
+    go:"確かめる",chips:[],
     wrongSteps:[L("you","（違う。行の頭を、一文字ずつ縦に拾うんだ。無理な言い回しは、そのためだ）",
       {bg:"letter",chars:[C("ryo","left","kogoe"),C("ai","right","shinpai")]})],
     entries:[{keys:["やくわり","役割"],steps:[
@@ -970,7 +970,8 @@ function menuPuzzleSteps(bgName){
   return [
     L("narr","品書きには、四行と一行が並ぶ。\n「まつたけの土瓶蒸し」\n「つぎは、鯛の造り」\n「のりと山葵を添えて」\n「へぎそばは、〆に」\n「やまの幸を、どうぞ」",{bg:bgName}),
     {search:true,noBack:true,prompt:"品書きを、招待状と同じ読み方で解く",
-     sub:"「まつたけの土瓶蒸し」\n「つぎは、鯛の造り」\n「のりと山葵を添えて」\n「へぎそばは、〆に」\n「やまの幸を、どうぞ」\n行頭を縦に読んで、読めた言葉を入れてください。",
+     sub:"「まつたけの土瓶蒸し」\n「つぎは、鯛の造り」\n「のりと山葵を添えて」\n「へぎそばは、〆に」\n「やまの幸を、どうぞ」",
+     go:"確かめる",
      chips:[],
      wrongSteps:[L("ai","招待状と同じだよ。行の頭を縦に拾って。献立の順番は関係ないよ。",
        {chars:[C("ai","center","shinpai")]})],
